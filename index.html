@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kutubxona Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <h2>📚 Kitob qidirish</h2>
+  <input id="search" placeholder="Kitob nomi">
+  <button onclick="searchBooks()">Qidirish</button>
+  <div id="results"></div>
+
+  <script>
+    Telegram.WebApp.expand();
+    function searchBooks() {
+      let q = document.getElementById("search").value;
+      fetch("https://your-backend.com/api/search?query=" + q)
+        .then(r => r.json())
+        .then(data => {
+          document.getElementById("results").innerHTML = data.map(
+            b => `<p>${b.title} - ${b.author}</p>`
+          ).join("");
+        });
+    }
+  </script>
+</body>
+</html>
